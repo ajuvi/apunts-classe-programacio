@@ -11,7 +11,7 @@ layout: portada
 1. [Expressions booleanes](https://moodle.institutmontilivi.cat/mod/resource/view.php?id=247690)
 2. [Sentències condicionals](https://moodle.institutmontilivi.cat/mod/resource/view.php?id=247938)
 3. [Composició iterativa](https://moodle.institutmontilivi.cat/mod/resource/view.php?id=248317)
-4. [Introducció a les taules](https://docs.google.com/presentation/d/1MOK29qydCS3BxqGEwi6rFboHsWCsZpS9/edit?usp=sharing&ouid=115789503110878445422&rtpof=true&sd=true)
+4. [Taules i llistes](https://moodle.institutmontilivi.cat/mod/resource/view.php?id=250025) [[transp. taules]](https://docs.google.com/presentation/d/1MOK29qydCS3BxqGEwi6rFboHsWCsZpS9/edit?usp=sharing&ouid=115789503110878445422&rtpof=true&sd=true)
 
 ## Exercicis
 
