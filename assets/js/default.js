@@ -174,9 +174,27 @@ function crearExercicis() {
 
 function crearSolucions() {
 
-  document.querySelectorAll(
+  var solucions = document.querySelectorAll(
     '.markdown-body .targeta-exercici .solucio'
-  ).forEach(function (inici) {
+  );
+
+  // Numerar les solucions que comparteixen el mateix pare
+  // (abans de moure res, perquè després el pare canvia)
+  var numeros = new Map();
+
+  solucions.forEach(function (inici) {
+
+    var germanes = Array.prototype.filter.call(
+      inici.parentNode.children,
+      function (fill) { return fill.classList.contains('solucio'); }
+    );
+
+    numeros.set(inici, germanes.length > 1 ? germanes.indexOf(inici) + 1 : 0);
+
+  });
+
+
+  solucions.forEach(function (inici) {
 
     // Ja és dins d'una altra solució
     if (inici.closest('details')) return;
@@ -184,16 +202,27 @@ function crearSolucions() {
     var details = document.createElement('details');
     var summary = document.createElement('summary');
 
-    summary.textContent = 'Mostra la solució';
+    var n = numeros.get(inici);
+    summary.textContent = n ? 'Mostra la solució ' + n : 'Mostra la solució';
+
     details.appendChild(summary);
 
     inici.parentNode.insertBefore(details, inici);
 
-    // Moure-hi el bloc i tot el que ve després dins del mateix pare
+    // Moure-hi el bloc i tot el que ve després dins del mateix pare,
+    // fins a <!-- /solucio --> o fins al final del bloc
     var node = inici;
 
     while (node) {
+
       var seguent = node.nextSibling;
+
+      // <!-- /solucio --> tanca la solució (i s'elimina)
+      if (textComentari(node) === '/solucio') {
+        node.remove();
+        break;
+      }
+
       details.appendChild(node);
       node = seguent;
     }

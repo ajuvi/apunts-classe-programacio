@@ -4,9 +4,12 @@ layout: default
 
 # Taules i llistes
 
-## Primers programes
+## Recorreguts amb taules
 
-### 📝 Exercici: quina mida té?
+### Assignació i lectura de valors
+{: .grup}
+
+#### 📝 Exercici: quina mida té?
 {: .exercici}
 
 Digues què escriu aquest codi.
@@ -25,7 +28,7 @@ Console.WriteLine(taula.Length);
 
 <!-- /exercici -->
 
-### 📝 Exercici: quins valors conté la taula?
+#### 📝 Exercici: quins valors conté la taula?
 {: .exercici}
 
 Digues quins valors conté cada taula al final de l'execució.
@@ -107,9 +110,7 @@ nums[taula.Length - 2] = nums[0] + nums[1];
 
 <!-- /exercici -->
 
-## Recorreguts amb taules
-
-### 📝 Exercici: quins valors conté la taula?
+#### 📝 Exercici: quins valors conté la taula? (bis)
 {: .exercici}
 
 Digues quins valors conté cada taula al final de l'execució.
@@ -256,7 +257,11 @@ El bucle comença a **1** perquè fa servir `i - 1`. Cada casella suma el valor 
 
 <!-- /exercici -->
 
-### 📝 Exercici: mitjana d'una taula
+### Recorreguts sense funcions
+{: .grup}
+
+
+#### 📝 Exercici: mitjana d'una taula
 {: .exercici}
 
 Fes un programa que calculi i escrigui la mitjana dels valors de la taula `nums`.
@@ -265,7 +270,7 @@ Fes un programa que calculi i escrigui la mitjana dels valors de la taula `nums`
 int[] nums = new int[6] {2, 3, 5, 1, 5, 6};
 ```
 
-> Pista: primer recorre la taula per **sumar** tots els valors i, al final, divideix la suma entre `nums.Length`. Compte: si divideixes dos `int`, el resultat també és un `int` i perds els decimals.
+> Pista: primer recorre la taula per **sumar** tots els valors i, al final, divideix la suma entre `nums.Length`.
 
 ```console
 > Mitjana: 3,67
@@ -274,6 +279,10 @@ int[] nums = new int[6] {2, 3, 5, 1, 5, 6};
 {: .solucio}
 
 ```csharp
+/// <summary>
+/// Calcula la mitjana dels valors que té un array
+/// </summary>
+/// <param name="args"></param>
 public static void Main(string[] args)
 {
     int[] nums = new int[6] {2, 3, 5, 1, 5, 6};
@@ -291,8 +300,179 @@ public static void Main(string[] args)
 
 <!-- /exercici -->
 
+### 📝 Exercici: valor màxim d'una taula
+{: .exercici}
+
+Fes un programa que escrigui el valor més gran de la taula `nums`.
+
+```csharp
+int[] nums = new int[6] { 2, 3, 5, 1, 5, 6 };
+```
+
+```console
+> MAX: 6
+```
+
+El màxim comença amb el primer valor de la taula.
+{: .solucio}
+
+```csharp
+/// <summary>
+/// Calcular el valor màxim d'un array
+/// </summary>
+/// <param name="args"></param>
+static void Main(string[] args)
+{
+    int[] nums = new int[6] { 2, 3, 5, 1, 5, 6 };
+
+    int max = nums[0];
+
+    for (int i = 0; i < nums.Length; i = i + 1)
+    {
+        if (nums[i] > max)
+        {
+            max = nums[i];
+        }
+    }
+
+    Console.WriteLine($"MAX: {max}");
+}
+```
+
+<!-- /solucio -->
+
+El màxim comença amb `int.MinValue`, el valor `int` més petit que existeix.
+{: .solucio}
+
+```csharp
+/// <summary>
+/// Calcular el valor màxim d'un array
+/// </summary>
+/// <param name="args"></param>
+static void Main(string[] args)
+{
+    int[] nums = new int[6] { 2, 3, 5, 1, 5, 6 };
+
+    int max = int.MinValue;
+
+    for (int i = 0; i < nums.Length; i = i + 1)
+    {
+        if (nums[i] > max)
+        {
+            max = nums[i];
+        }
+    }
+
+    Console.WriteLine($"MAX: {max}");
+}
+```
+
+<!-- /solucio -->
+
+<!-- /exercici -->
+
+### Recorreguts amb funcions
+{: .grup}
+
+### 📝 Exercici: funció per calcular la mitjana
+{: .exercici}
+
+Fes una funció `Mitjana` que rebi una taula d'enters i en retorni la mitjana. 
+
+```csharp
+/// <summary>
+/// Programa que calcula la mitjana d'un array
+/// </summary>
+/// <param name="args"></param>
+static void Main(string[] args)
+{
+    int[] nums = new int[6] { 2, 3, 5, 1, 5, 6 };
+
+    double mitjana = Mitjana(nums);
+
+    Console.WriteLine($"MITJANA: {mitjana:0.00}");
+}
+```
+
+```console
+> MITJANA: 3,67
+```
+
+{: .solucio}
+
+```csharp
+/// <summary>
+/// Calcula la mitjana d'una taula d'enters
+/// </summary>
+/// <param name="taula">Taula d'enters</param>
+/// <returns>La mitjana dels valors de la taula d'enters</returns>
+static double Mitjana(int[] taula)
+{
+    double mitjana = 0;
+    int suma = 0;
+
+    for (int i = 0; i < taula.Length; i = i + 1)
+    {
+        suma = suma + taula[i];
+    }
+
+    mitjana = 1.0 * suma / taula.Length;
+
+    return mitjana;
+}
+```
+
+<!-- /exercici -->
+
+### 📝 Exercici: funció per calcular el màxim
+{: .exercici}
+
+Fes una funció `Maxim` que rebi una taula d'enters i en retorni el valor més gran.
+
+```csharp
+/// <summary>
+/// Programa que calcula el valor màxim d'un array
+/// </summary>
+/// <param name="args"></param>
+static void Main(string[] args)
+{
+    int[] nums = new int[6] { 2, 3, 5, 1, 5, 6 };
+
+    int max = Maxim(nums);
+
+    Console.WriteLine($"MAX: {max}");
+}
+```
+
+```console
+> MAX: 6
+```
+
+{: .solucio}
+
+```csharp
+/// <summary>
+/// Calcula el valor màxim d'una taula d'enters
+/// </summary>
+/// <param name="taula">Taula d'enters</param>
+/// <returns>El valor més gran de la taula d'enters</returns>
+static int Maxim(int[] taula)
+{
+    int max = taula[0];
+
+    for (int i = 0; i < taula.Length; i = i + 1)
+    {
+        if (taula[i] > max)
+        {
+            max = taula[i];
+        }
+    }
+
+    return max;
+}
+```
+
+<!-- /exercici -->
+
 ## Cerques amb taules
 
-## Recorreguts amb llistes
-
-## Cerques amb llistes
