@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercici 1. Una taula en un text</title>
+  <link rel="stylesheet" href="css/estil.css">
+</head>
+<body>
+  <script>
+    // Dades d'aquest exercici. Les funcions (capçalera i peces) són a js/funcions.js.
+    const EXERCICI = {
+      titol: 'EXERCICI 1. UNA TAULA EN UN TEXT',
+      enunciat: 'Retorna un text amb els valors de la taula entre claudàtors i separats per una coma i un espai. Si la taula és buida, retorna <code>[]</code>.',
+      main: [
+        'int[] valors = { 10, 20, 30, 40, 50 };',
+        'Console.WriteLine(ConverteixAText(valors));',
+      ],
+      funcions: ['ConverteixAText'], // la de l'exercici primer, després les anteriors
+      sortida: '[10, 20, 30, 40, 50]',
+    };
+  </script>
+  <script src="js/interpret.js"></script>
+  <script src="js/funcions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

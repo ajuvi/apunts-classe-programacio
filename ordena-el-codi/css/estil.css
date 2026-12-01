@@ -1,0 +1,159 @@
+/* =============================================================================
+   Estil de «Ordena el codi». Senzill: fons blanc, vores fines, lletra del sistema.
+   Sempre en mode clar (fons blanc), encara que l'ordinador estigui en mode fosc.
+   Els colors van amb light-dark(clar, fosc): si algun dia es vol mode fosc,
+   n'hi ha prou de canviar «color-scheme: light» per «color-scheme: light dark».
+   ============================================================================= */
+
+:root {
+  color-scheme: light;
+  --fons: light-dark(#fff, #1a1a1a);
+  --text: light-dark(#222, #e8e8e8);
+  --text-suau: light-dark(#666, #aaa);
+  --vora: light-dark(#ccc, #444);
+  --fons-suau: light-dark(#fafafa, #222);
+  --fons-fix: light-dark(#e5e5e5, #303030);       /* codi que no es pot moure */
+  --fons-titol: light-dark(#ffe680, #5a4a00);      /* títol groc de les targetes */
+  --fons-actiu: light-dark(#fff3b0, #4a4214);      /* peça que s'està arrossegant */
+  --fons-error: light-dark(#fde2e2, #4a1f1f);
+  --fons-be: light-dark(#d8f5e1, #1f4a2c);
+  --enllac: #36c;
+  --sagnat: 2.2ch;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--fons);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+code, .codi, .consola { font-family: ui-monospace, Consolas, monospace; }
+code { font-size: .92em; overflow-wrap: anywhere; }
+a { color: var(--enllac); }
+
+header, main, .index { max-width: 1200px; margin: auto; padding: 12px 16px; }
+h1 { font-size: 24px; margin: 8px 0; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+header p { margin: 0 0 6px; color: var(--text-suau); }
+.tornar { margin: 0 0 4px; }
+
+
+/* ---------- Índex ---------- */
+
+.index h2 { font-size: 18px; margin: 8px 0; }
+.index h3 { font-size: 15px; color: var(--text-suau); font-weight: 600; margin: 16px 0 6px; }
+.index ol { margin: 0; padding-left: 22px; }
+.index li { padding: 6px 0; }
+
+
+/* ---------- Pantalla d'exercici: codi a l'esquerra, resultat a la dreta ---------- */
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* ---------- Targetes (Main i una per funció) ---------- */
+
+.targeta { border: 1px solid var(--vora); border-radius: 4px; margin-bottom: 14px; overflow: hidden; }
+.targeta h3 {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--vora);
+  background: var(--fons-titol);
+  color: light-dark(#222, #fff);
+}
+
+
+/* ---------- Línies de codi ---------- */
+
+#codi { font-size: 14px; user-select: none; }
+#codi ul { list-style: none; margin: 0; padding: 0 0 0 var(--sagnat); }
+
+.fila { display: flex; align-items: center; min-height: 32px; border-left: 3px solid transparent; }
+.fila.fixa { background: var(--fons-fix); cursor: default; }
+.fila.error { background: var(--fons-error); border-left-color: #c33; }
+.codi { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+
+.nansa {
+  width: 32px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--text-suau);
+  touch-action: none;   /* amb el dit, la nansa arrossega en lloc de desplaçar la pàgina */
+}
+
+/* Peces que es poden moure */
+.peca > .fila { cursor: grab; }
+.peca > .fila:hover { background: var(--fons-suau); }
+.peca.arrossegant > .fila { background: var(--fons-actiu); cursor: grabbing; }
+
+/* Blocs for / if: una línia de punts uneix les claus, i el forat buit diu on posar-hi peces */
+.bloc > ul { margin-left: 1ch; padding-left: 1.2ch !important; border-left: 1px dotted var(--text-suau); }
+.bloc > ul:empty {
+  min-height: 30px;
+  margin: 2px 8px 2px 4ch;
+  border: 1px dashed var(--vora);
+  border-radius: 3px;
+}
+.bloc > ul:empty::before {
+  content: "posa aquí les línies del bloc";
+  display: block;
+  padding-left: 8px;
+  color: var(--text-suau);
+  font-size: 12px;
+  line-height: 28px;
+}
+
+/* Colors de sintaxi (com Visual Studio) */
+.sx-clau { color: light-dark(#00f, #79b8ff); }
+.sx-text { color: light-dark(#a31515, #f9a07a); }
+.sx-numero { color: light-dark(#098658, #8fd9a8); }
+.sx-tipus { color: light-dark(#267f99, #6fd6e8); }
+.sx-comentari { color: light-dark(#3a7d3a, #7fbf7f); }
+
+
+/* ---------- Resultat ---------- */
+
+.resultat { display: grid; gap: 12px; }
+
+button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--vora);
+  border-radius: 4px;
+  background: var(--fons);
+  color: var(--text);
+  cursor: pointer;
+  justify-self: start;
+}
+button:focus-visible { outline: 2px solid var(--enllac); outline-offset: 1px; }
+
+.caixa { border: 1px solid var(--vora); border-radius: 4px; padding: 10px 12px; }
+.caixa p { margin: 0; }
+.caixa.be { background: var(--fons-be); }
+.caixa.malament { background: var(--fons-error); }
+
+.consola {
+  border: 1px solid var(--vora);
+  background: var(--fons-suau);
+  padding: 8px 10px;
+  font-size: 14px;
+  min-height: 60px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.caixa .consola { margin-top: 8px; min-height: 0; }

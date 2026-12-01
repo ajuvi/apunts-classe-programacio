@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercici 5. Mitjana</title>
+  <link rel="stylesheet" href="css/estil.css">
+</head>
+<body>
+  <script>
+    // Dades d'aquest exercici. Les funcions (capçalera i peces) són a js/funcions.js.
+    const EXERCICI = {
+      titol: 'EXERCICI 5. MITJANA',
+      enunciat: 'Rep una taula amb com a mínim un valor i retorna la mitjana dels valors. Ha de cridar <code>SumaTaula</code>.',
+      main: [
+        'int[] aleatoris = GeneraTaula(8, 2026);',
+        'double mitjana = CalculaMitjana(aleatoris);',
+        'Console.WriteLine("Mitjana: " + Math.Round(mitjana, 2));',
+      ],
+      funcions: ['CalculaMitjana', 'SumaTaula', 'GeneraTaula'], // la de l'exercici primer, després les anteriors
+      sortida: 'Mitjana: 21,88',
+    };
+  </script>
+  <script src="js/interpret.js"></script>
+  <script src="js/funcions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

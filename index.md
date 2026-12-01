@@ -6,6 +6,9 @@ layout: portada
 
 > [Porta retalls de programació](https://docs.google.com/document/d/10wdt3IFFdfforV4cYo2Qx3XjVF7AhRoi5DUaPRYLOOI/edit?usp=sharing)
 
+> [Ordena el codi!!!](/ordena-el-codi/index.html)
+
+
 ## Apunts
 
 1. [Expressions booleanes](https://moodle.institutmontilivi.cat/mod/resource/view.php?id=247690)
